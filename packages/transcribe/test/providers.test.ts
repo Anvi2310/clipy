@@ -750,6 +750,11 @@ describe("diarize support", () => {
       await expect(transcribe("unused.wav", config, { diarize: true })).rejects.toThrow(/whole-file providers/i);
     }
   });
+
+  it("accepts diarize for speechmatics (it fails later, on the missing file, not on the engine)", async () => {
+    const err = await transcribe("unused.wav", { kind: "speechmatics", apiKey: KEY }, { diarize: true }).catch((e: unknown) => e);
+    expect(String(err)).not.toMatch(/whole-file providers/i);
+  });
 });
 
 describe("a failed hosted piece", () => {

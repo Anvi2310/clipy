@@ -22,7 +22,7 @@ export type TranscriptionConfig =
   | { kind: "local"; model: LocalModelId }
   | { kind: "openai-compatible"; baseUrl: string; apiKey: string; model: string }
   | {
-      kind: "deepgram" | "assemblyai" | "elevenlabs" | "gemini" | "revai";
+      kind: "deepgram" | "assemblyai" | "elevenlabs" | "gemini" | "revai" | "speechmatics";
       apiKey: string;
       model?: string;
       baseUrl?: string;
@@ -84,7 +84,7 @@ export interface TranscribeOptions {
    * Off (`false`) by default.
    *
    * Supported only for whole-file providers with diarization (`deepgram`,
-   * `assemblyai`). Chunked engines (`local`, `openai-compatible`, `gemini`)
+   * `assemblyai`, `speechmatics`). Chunked engines (`local`, `openai-compatible`, `gemini`)
    * transcribe each piece independently, so speaker labels from different
    * pieces would not match across cuts; passing `diarize: true` with an
    * unsupported engine throws an error rather than returning mismatched IDs.

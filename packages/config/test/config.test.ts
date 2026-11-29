@@ -181,6 +181,12 @@ describe("env vars override the file", () => {
       apiKey: "rev-key",
       model: "machine",
     });
+    expect(errorOf(() => loadConfig({ ...env, CLIPY_TRANSCRIBE: "speechmatics" })).message).toMatch(
+      /speechmatics needs an API key.*CLIPY_TRANSCRIBE_API_KEY/,
+    );
+    expect(
+      loadConfig({ ...env, CLIPY_TRANSCRIBE: "speechmatics", CLIPY_TRANSCRIBE_API_KEY: "sm-key", CLIPY_TRANSCRIBE_MODEL: "enhanced" }).transcription,
+    ).toEqual({ kind: "speechmatics", apiKey: "sm-key", model: "enhanced" });
     expect(loadConfig({ ...env, CLIPY_TRANSCRIBE: "local" }).transcription).toEqual({ kind: "local", model: "english-fast" });
     expect(loadConfig({ ...env, CLIPY_TRANSCRIBE: "none" }).transcription).toEqual({ kind: "none" });
   });
@@ -267,6 +273,11 @@ describe("transcription presets", () => {
   it("accepts revai in config.json", () => {
     saveConfig({ transcription: { kind: "revai", apiKey: "rev-file-key" } }, env);
     expect(loadConfig(env).transcription).toEqual({ kind: "revai", apiKey: "rev-file-key" });
+  });
+
+  it("accepts speechmatics in config.json", () => {
+    saveConfig({ transcription: { kind: "speechmatics", apiKey: "sm-file-key", model: "standard" } }, env);
+    expect(loadConfig(env).transcription).toEqual({ kind: "speechmatics", apiKey: "sm-file-key", model: "standard" });
   });
 
   it("refuses a transcription key or hosted model without CLIPY_TRANSCRIBE", () => {
