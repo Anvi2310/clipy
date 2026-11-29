@@ -81,7 +81,10 @@ libxtst6`); elsewhere they are skipped and the rest of the suite still runs.
 The transcription tests that generate or process media also need ffmpeg. They
 skip when it is unavailable; pure and stub-server tests still run. Set
 `CLIPY_FFMPEG` to the full path of a custom ffmpeg executable to use it for
-both test fixtures and transcription. The other package tests run anywhere.
+both test fixtures and transcription. The capture package reads the same
+variable, plus `CLIPY_FFPROBE` for a custom ffprobe; without it, ffprobe is
+taken from the folder next to that ffmpeg, then from PATH. The other package
+tests run anywhere.
 
 `packages/moments/src/generated/` is generated from the code the hosted
 Clipy uses, so both pick moments the same way. Propose changes to it in a

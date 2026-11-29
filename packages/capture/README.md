@@ -84,6 +84,18 @@ brew install ffmpeg
 
 For Windows, install FFmpeg 6 or newer and ensure `ffmpeg.exe` is available on `PATH`.
 
+### Using an FFmpeg that is not on PATH
+
+Set `CLIPY_FFMPEG` to the full path of the ffmpeg executable. The package then
+uses that file and does not fall back to `PATH`; a path that does not exist
+counts as "ffmpeg not found".
+
+ffprobe is looked up in this order:
+
+1. `CLIPY_FFPROBE`, when set (again with no fallback if the path is wrong).
+2. The `ffprobe` in the same folder as the ffmpeg that was found.
+3. `ffprobe` on `PATH`.
+
 ## API Reference
 
 ### 1. checkCapture()
